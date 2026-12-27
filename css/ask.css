@@ -1,0 +1,170 @@
+/* 1. Neon Field Notes colors */
+:root {
+  --ink: #0b1020;
+  --panel: #121a30;
+  --line: #26324f;
+  --text: #e8edf7;
+  --muted: #9aa7c2;
+  --cyan: #3ee6e0;
+  --lime: #b6f23c;
+  --side: max(14px, calc((100% - 860px) / 2));   /* shared side space */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+/* 2. Full-screen chat: top bar, messages, typing bar */
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--side);
+  background: var(--panel);
+  border-bottom: 2px solid var(--cyan);
+  box-shadow: 0 0 18px rgba(62, 230, 224, 0.25);
+}
+.back { color: var(--cyan); font-size: 1.5rem; text-decoration: none; }
+.avatar { width: 44px; height: auto; animation: float 3s ease-in-out infinite; }
+h1 { font-size: 1.15rem; }
+.status { color: var(--lime); font: 400 0.75rem "IBM Plex Mono", monospace; }
+
+/* 3. Gamer background: spider webs, glows and arena light */
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px var(--side);
+  background-image:
+    url("../images/web.svg"),
+    url("../images/web-bottom.svg"),
+    radial-gradient(ellipse at 50% 115%, rgba(62, 230, 224, 0.22), transparent 60%),
+    radial-gradient(circle at 12% 70%, rgba(182, 242, 60, 0.09), transparent 35%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.018) 3px 4px);
+  background-position: right top, left bottom, center, center, center;
+  background-size: min(300px, 55%), min(220px, 45%), auto, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+
+.notice {
+  align-self: center;
+  max-width: 420px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(18, 26, 48, 0.85);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* 4. Message bubbles */
+.bubble {
+  max-width: min(78%, 560px);
+  padding: 10px 14px;
+  border-radius: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: pop 0.25s ease-out;
+}
+.bubble.bot {
+  align-self: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-top-left-radius: 4px;
+}
+.bubble.user {
+  align-self: flex-end;
+  background: var(--lime);
+  color: var(--ink);
+  border-top-right-radius: 4px;
+}
+
+/* three dots while the bot is thinking */
+.typing span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: bounce 1s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+/* 5. Typing area */
+.composer {
+  padding: 10px var(--side) max(12px, env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.chips button {
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--text);
+  font: 500 1rem "Space Grotesk", system-ui, sans-serif;
+  cursor: pointer;
+}
+.chips button:hover, .chips button:focus-visible { border-color: var(--cyan); background: rgba(62, 230, 224, 0.12); }
+.bar { display: flex; gap: 8px; align-items: flex-end; }
+textarea {
+  flex: 1;
+  height: 46px;
+  resize: none;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  background: var(--ink);
+  color: var(--text);
+  font: 400 1rem "Space Grotesk", system-ui, sans-serif;
+}
+textarea:focus { outline: 2px solid var(--cyan); border-color: transparent; }
+.send {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  cursor: pointer;
+}
+.send:hover, .send:focus-visible { box-shadow: 0 0 16px rgba(182, 242, 60, 0.6); }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+/* 6. Screen sizes */
+@media (min-width: 640px) {        /* tablets and PCs */
+  body { font-size: 1.05rem; }
+  .chips { grid-template-columns: repeat(4, 1fr); }
+  h1 { font-size: 1.3rem; }
+}
+@media (max-height: 500px) {       /* phone held sideways */
+  .topbar { padding-top: 4px; padding-bottom: 4px; }
+  .avatar { width: 32px; }
+  .chips { grid-template-columns: repeat(4, 1fr); margin-bottom: 6px; }
+  .chips button { min-height: 34px; padding: 4px; font-size: 0.85rem; }
+}
+
+/* 7. Animations */
+@keyframes float  { 50% { transform: translateY(-4px); } }
+@keyframes pop    { from { opacity: 0; transform: translateY(8px); } }
+@keyframes bounce { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}

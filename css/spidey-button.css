@@ -1,0 +1,56 @@
+/* Floating Spidey Bot button, bottom right */
+.spidey-button {
+  --spidey-bottom: 100px;   /* raise or lower the button here */
+  --spidey-right: 16px;     /* move it left or right here */
+  position: fixed;
+  right: var(--spidey-right);
+  bottom: calc(var(--spidey-bottom) + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: #121a30;
+  border: 2px solid #3ee6e0;
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(62, 230, 224, 0.4);
+  animation: spidey-float 3s ease-in-out infinite;
+}
+.spidey-button img { width: 46px; height: auto; margin: 0; }
+.spidey-button:hover, .spidey-button:focus-visible { border-color: #b6f23c; }
+
+/* the small text box above the icon */
+.spidey-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  padding: 7px 12px;
+  background: #121a30;
+  color: #e8edf7;
+  border: 1px solid #3ee6e0;
+  border-radius: 12px;
+  font: 500 13px/1.3 "Space Grotesk", system-ui, sans-serif;
+  animation: spidey-pop 0.5s ease-out 1.2s both;
+}
+.spidey-tip::after {        /* little pointer */
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 25px;
+  border: 6px solid transparent;
+  border-top-color: #3ee6e0;
+}
+
+@keyframes spidey-float { 50% { transform: translateY(-6px); } }
+@keyframes spidey-pop   { from { opacity: 0; transform: translateY(8px) scale(0.8); } }
+
+@media (max-width: 480px) {
+  .spidey-button { width: 56px; height: 56px; }
+  .spidey-button img { width: 40px; }
+  .spidey-tip { font-size: 12px; }
+  .spidey-tip::after { right: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spidey-button, .spidey-tip { animation: none; }
+}

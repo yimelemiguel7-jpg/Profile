@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>Ask Spidey Bot | Yimele Miguel Douanla</title>
+  <link rel="icon" href="images/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ask.css?v=3">
+</head>
+<body>
+  <div class="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <a class="back" href="index.html" aria-label="Back to portfolio">←</a>
+      <img class="avatar" src="images/spidey.svg" alt="" width="44" height="40">
+      <div>
+        <h1>Spidey Bot</h1>
+        <p class="status" id="status">● online</p>
+      </div>
+    </header>
+
+    <!-- Conversation: new bubbles are added here by js/chat.js -->
+    <main class="messages" id="messages" aria-live="polite">
+      <p class="notice">Answers are AI-generated and may contain mistakes. Please don't enter personal information.</p>
+      <div class="bubble bot">Hi! I'm Miguel's AI assistant. Ask me about his skills, projects or internship availability.</div>
+    </main>
+
+    <!-- Quick questions and typing bar -->
+    <form class="composer" id="chat-form" action="/api/ask" method="post">
+      <div class="chips">
+        <button name="preset" value="What are Miguel's skills?" formnovalidate>Skills</button>
+        <button name="preset" value="What projects has Miguel built?" formnovalidate>Projects</button>
+        <button name="preset" value="When and where is Miguel available for an internship?" formnovalidate>Internship</button>
+        <button name="preset" value="How can I contact Miguel?" formnovalidate>Contact</button>
+      </div>
+      <div class="bar">
+        <textarea id="question" name="question" rows="1" maxlength="300" required
+                  aria-label="Your question" placeholder="Type a message"></textarea>
+        <button class="send" type="submit" aria-label="Send">▶</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/chat.js?v=3"></script>
+</body>
+</html>
